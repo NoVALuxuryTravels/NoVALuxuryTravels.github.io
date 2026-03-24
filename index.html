@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HHN 35 VIP Experience | NoVA Luxury Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:        #000000;
+      --deep:         #07000d;
+      --blood:        #8b0000;
+      --red:          #cc0000;
+      --fire:         #e05000;
+      --amber:        #c98a00;
+      --gold:         #d4a940;
+      --fog:          rgba(180, 130, 80, 0.06);
+      --text-main:    #e8dcc8;
+      --text-muted:   #8a7a66;
+      --text-bright:  #fff8ee;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--text-main);
+      font-family: 'IM Fell English', Georgia, serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* ─── TOP NAV BAR ─────────────────────────────────────── */
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 10px 28px;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.6) 70%, transparent 100%);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      pointer-events: none;
+    }
+    .top-nav img {
+      height: 68px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 8px rgba(212,169,64,0.35));
+      animation: fadeInDown 0.9s ease both;
+      animation-delay: 0.1s;
+    }
+
+    /* offset hero so content isn't hidden behind nav */
+    .hero { padding-top: 100px; }
+
+    /* ─── SCROLLBAR ───────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--blood); border-radius: 3px; }
+
+    /* ─── GLOBAL NOISE OVERLAY ─────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.35;
+      mix-blend-mode: overlay;
+    }
+
+    /* ─── DRIP DIVIDER ─────────────────────────────────────── */
+    .drip-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+      margin: 0;
+    }
+    .drip-divider svg { display: block; width: 100%; height: 60px; }
+
+    /* ─── SECTION BASE ─────────────────────────────────────── */
+    section {
+      position: relative;
+      width: 100%;
+    }
+
+    /* ─── ① HERO ───────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 60%, #1a0008 0%, #000 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* embers floating up */
+    .hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 80%, rgba(200,80,0,0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(139,0,0,0.10) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(80,0,0,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1px solid var(--amber);
+      padding: 6px 20px;
+      margin-bottom: 48px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInDown 1s ease both;
+      animation-delay: 0.2s;
+    }
+
+    .hero-logo-wrap {
+      position: relative;
+      z-index: 2;
+      animation: logoReveal 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: 0.5s;
+    }
+
+    .hero-logo-wrap img {
+      max-width: min(420px, 80vw);
+      width: 100%;
+      filter: drop-shadow(0 0 40px rgba(180,60,0,0.6)) drop-shadow(0 0 80px rgba(139,0,0,0.4));
+    }
+
+    .hero-tagline {
+      margin-top: 52px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.9rem, 4.5vw, 3.3rem);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+      color: var(--text-bright);
+      text-shadow: 0 0 30px rgba(220,80,0,0.5), 0 2px 4px rgba(0,0,0,0.9);
+      letter-spacing: 0.04em;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s ease both;
+      animation-delay: 1s;
+    }
+
+    .hero-tagline span {
+      display: block;
+      font-size: 0.55em;
+      font-family: 'Cinzel', serif;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      margin-top: 14px;
+      text-shadow: 0 0 20px rgba(200,140,0,0.5);
+    }
+
+    .hero-scroll-hint {
+      position: relative;
+      bottom: auto;
+      left: auto;
+      transform: none;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 40px;
+      gap: 8px;
+      animation: fadeInUp 1s ease both;
+      animation-delay: 1.8s;
+    }
+    .hero-scroll-hint p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .scroll-arrow {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--blood), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+
+    /* ─── PHOTO SECTION ────────────────────────────────────── */
+    .photo-section {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: var(--black);
+    }
+
+    .photo-section img {
+      width: 100%;
+      display: block;
+      height: auto;
+      filter: saturate(0.85) contrast(1.1);
+      transition: filter 0.6s ease;
+    }
+
+    .photo-section img:hover {
+      filter: saturate(1) contrast(1.15);
+    }
+
+    /* full-bleed variant — let image show fully */
+    .photo-full img {
+      width: 100%;
+      height: auto;
+      max-height: none;
+      object-fit: unset;
+    }
+
+    /* vignette overlay on photos */
+    .photo-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(0,0,0,0.55) 0%, transparent 18%, transparent 82%, rgba(0,0,0,0.65) 100%),
+        linear-gradient(to right, rgba(0,0,0,0.3) 0%, transparent 15%, transparent 85%, rgba(0,0,0,0.3) 100%);
+      pointer-events: none;
+    }
+
+    /* ─── TEXT CONTENT SECTION ─────────────────────────────── */
+    .content-section {
+      position: relative;
+      padding: 80px 40px;
+      background: var(--deep);
+      overflow: hidden;
+    }
+
+    /* side-scorch texture */
+    .content-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(ellipse at 0% 50%, rgba(139,0,0,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 50%, rgba(139,0,0,0.07) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .content-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    /* eyebrow label */
+    .section-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--blood);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-label::before, .section-label::after {
+      content: '';
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(to right, transparent, var(--blood));
+    }
+    .section-label::after {
+      background: linear-gradient(to left, transparent, var(--blood));
+    }
+
+    /* heading placeholder */
+    .placeholder-heading {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 900;
+      color: var(--text-bright);
+      line-height: 1.15;
+      margin-bottom: 28px;
+      text-shadow: 0 0 20px rgba(200,80,0,0.2);
+      opacity: 0.25;
+      font-style: italic;
+    }
+
+    /* body placeholder lines */
+    .placeholder-body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .ph-line {
+      height: 2px;
+      border-radius: 1px;
+      background: linear-gradient(to right, transparent, var(--text-muted), transparent);
+      opacity: 0.18;
+    }
+    .ph-line:nth-child(1) { width: 90%; }
+    .ph-line:nth-child(2) { width: 82%; }
+    .ph-line:nth-child(3) { width: 87%; }
+    .ph-line:nth-child(4) { width: 70%; }
+    .ph-line:nth-child(5) { width: 78%; }
+
+    .content-cta-placeholder {
+      margin-top: 44px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .ph-btn {
+      width: 180px;
+      height: 50px;
+      border: 1px solid rgba(200,80,0,0.2);
+      background: transparent;
+      opacity: 0.2;
+      border-radius: 2px;
+    }
+    .ph-btn.solid {
+      background: rgba(139,0,0,0.25);
+    }
+
+    /* ─── FULL-WIDTH BANNER PHOTO ─────────────────────────── */
+    .banner-photo {
+      width: 100%;
+      display: block;
+      height: auto;
+      filter: saturate(0.6) contrast(1.2);
+    }
+
+    /* ─── INCLUSION LIST ──────────────────────────────────── */
+    .inclusion-heading {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: var(--text-bright);
+      margin-bottom: 36px;
+      text-shadow: 0 0 20px rgba(200,80,0,0.2);
+    }
+
+    .inclusion-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      text-align: left;
+      max-width: 620px;
+      margin: 0 auto 44px;
+    }
+    .inclusion-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-family: 'IM Fell English', Georgia, serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+    .inclusion-list li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.75rem;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .custom-note {
+      margin-top: 44px;
+      padding: 28px 36px;
+      border-left: 2px solid var(--blood);
+      text-align: left;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .custom-note p {
+      font-family: 'IM Fell English', Georgia, serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      line-height: 1.7;
+      color: var(--amber);
+      font-style: italic;
+    }
+    .custom-note-marker {
+      font-style: normal;
+      margin-right: 8px;
+      font-size: 1.1em;
+      opacity: 0.85;
+    }
+
+    /* ─── REVISION MARKER ─────────────────────────────────── */
+    .needs-revision {
+      display: inline-block;
+      font-style: normal;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7em;
+      letter-spacing: 0.12em;
+      color: var(--blood);
+      border: 1px solid var(--blood);
+      padding: 2px 8px;
+      margin-right: 10px;
+      vertical-align: middle;
+      opacity: 0.8;
+    }
+
+    /* ─── HOST BIO ─────────────────────────────────────────── */
+    .host-bio {
+      font-family: 'IM Fell English', Georgia, serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      line-height: 1.85;
+      color: var(--text-main);
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* ─── ORNAMENT SEPARATOR ──────────────────────────────── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 0;
+      background: var(--deep);
+      position: relative;
+      z-index: 2;
+    }
+    .ornament-line {
+      flex: 1;
+      max-width: 220px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(180,80,0,0.4));
+    }
+    .ornament-line.right {
+      background: linear-gradient(to left, transparent, rgba(180,80,0,0.4));
+    }
+    .ornament-icon {
+      margin: 0 20px;
+      color: var(--blood);
+      font-size: 1.4rem;
+      opacity: 0.7;
+    }
+
+    /* ─── FOOTER STRIP ────────────────────────────────────── */
+    .footer-strip {
+      background: #000;
+      border-top: 1px solid rgba(139,0,0,0.25);
+      padding: 28px 40px;
+      text-align: center;
+    }
+    .footer-strip p {
+      font-family: 'Cinzel', serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+    .footer-strip .brand {
+      color: var(--amber);
+      opacity: 1;
+    }
+
+    /* ─── KEYFRAMES ────────────────────────────────────────── */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes logoReveal {
+      from { opacity: 0; transform: scale(0.88); filter: blur(8px); }
+      to   { opacity: 1; transform: scale(1);    filter: blur(0); }
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; transform: scaleY(1); }
+      50%       { opacity: 1;   transform: scaleY(1.1); }
+    }
+
+    /* ─── SCROLL REVEAL ────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ───────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .content-section { padding: 60px 24px; }
+      .photo-full img { height: 55vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════
+       TOP NAV — NoVA Luxury Travels Logo
+       ══════════════════════════════════════════════════════ -->
+  <nav class="top-nav">
+    <img src="Media/fulllogo_transparent_nobuffer.png" alt="NoVA Luxury Travels" />
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════
+       ① HERO — HHN 35 Logo
+       ══════════════════════════════════════════════════════ -->
+  <section class="hero">
+    <div class="hero-logo-wrap">
+      <img src="Media/1.png" alt="Halloween Horror Nights 35 — Universal Orlando" />
+    </div>
+
+    <div class="hero-tagline">
+      Private R.I.P. Tour Experience
+      <span>Orlando, Florida &nbsp;·&nbsp; HHN35 &nbsp;·&nbsp; October 2026</span>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <p>Enter if you dare</p>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- drip transition down into content -->
+  <div class="drip-divider">
+    <svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,0 L0,20 Q180,60 360,30 Q540,0 720,40 Q900,70 1080,28 Q1260,0 1440,22 L1440,0 Z" fill="#07000d"/>
+    </svg>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT BLOCK 1
+       ══════════════════════════════════════════════════════ -->
+  <section class="content-section reveal">
+    <div class="content-inner">
+      <div class="section-label">The Experience Awaits</div>
+      <div class="inclusion-heading">Limited to 12 Guests and Includes</div>
+      <ul class="inclusion-list">
+        <li>Two Nights Stay at the Cabana Bay Beach Resort</li>
+        <li>2-Day Universal Theme Park Tickets</li>
+        <li>Meet &amp; Greet at the Dead Coconut Club</li>
+        <li>Your very own private R.I.P. Tour of Halloween Horror Nights 35</li>
+        <li>Add-Ons Available</li>
+      </ul>
+      <div class="custom-note">
+        <p><span class="custom-note-marker">☠</span> Not interested in our group experience? No problem — we're happy to design a custom HHN experience just for you, including tickets, express passes, and resort accommodations. Book with us so you're not left dying on the phone all day with Universal.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ② PHOTO — VIP Packages Feature
+       ══════════════════════════════════════════════════════ -->
+  <section class="photo-section photo-full reveal">
+    <img src="Media/2.png?v=2" alt="HHN 35 VIP Packages" />
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT BLOCK 2
+       ══════════════════════════════════════════════════════ -->
+  <div class="ornament reveal">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">✦</div>
+    <div class="ornament-line right"></div>
+  </div>
+
+  <section class="content-section reveal">
+    <div class="content-inner">
+      <div class="section-label">VIP Package Guides</div>
+      <div class="inclusion-heading">Your R.I.P. Hosts</div>
+      <p class="host-bio">We're Kevin &amp; Michelle McSorley, a husband-and-wife travel advisor duo and owners of NoVA Luxury Travels (an affiliate of Favorite Grampy Travels). We've attended HHN ourselves — with both R.I.P. and Premium Scream — so we know firsthand how to make the most of every scare-worthy moment. We will be with you every frightening step of the way on this very special experience. Trust us, you will laugh just as much as you will scream.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ③ PHOTO — Universal Studios Entrance
+       ══════════════════════════════════════════════════════ -->
+  <section class="photo-section photo-full reveal">
+    <img src="Media/3.jpg" alt="Universal Studios Florida — Halloween Horror Nights Entrance" />
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT BLOCK 3
+       ══════════════════════════════════════════════════════ -->
+  <div class="ornament reveal">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">✦</div>
+    <div class="ornament-line right"></div>
+  </div>
+
+  <section class="content-section reveal">
+    <div class="content-inner">
+      <div class="section-label">Haunted Houses &amp; Scare Zones</div>
+      <div class="inclusion-heading">What is a Private R.I.P. Tour?</div>
+      <p class="host-bio">Take Halloween Horror Nights to the next scary level with a Private R.I.P. Tour — an exclusive VIP experience where our group of 10 gets our very own dedicated guide for the entire evening. Unlike the standard tour, the Private R.I.P. Tour lets us customize our own itinerary, so we move through the haunted houses and scare zones entirely on the group's our terms — with private VIP entry to all Horror Nights haunted houses and participating rides and attractions, plus a pre-tour dinner reception, reserved show seating, and exclusive VIP cash bars throughout the park. It's the ultimate way to experience everything HHN has to offer in one unforgettable night, without the crowds, without the wait, and without missing a single scare.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ④ PHOTO — Cabana Bay
+       ══════════════════════════════════════════════════════ -->
+  <section class="photo-section photo-full reveal">
+    <img src="Media/4.png" alt="Cabana Bay Beach Resort — Universal Halloween Horror Nights" />
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT BLOCK 4
+       ══════════════════════════════════════════════════════ -->
+  <div class="ornament reveal">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">✦</div>
+    <div class="ornament-line right"></div>
+  </div>
+
+  <section class="content-section reveal">
+    <div class="content-inner">
+      <div class="section-label">The Experience Details</div>
+      <div class="inclusion-heading">More Bloody Details</div>
+      <p class="host-bio"><em class="needs-revision">[NEEDS REVISIONS]</em> Enjoy two nights at the Cabana Bay Resort with its spooky decorated lobby and quick shuttle ride to CityWalk. Included with your package is two days to enjoy the theme parks or rest and relax by the Cabana Bay lazy river. Let's share a creepy cocktail together at the Dead Coconut Bar the eve before our HHN Private Tour begins. We will meet under the main HHN medallion for a fun group photo before meeting our tour guide for the evening. Let the screams begin.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ⑤ PHOTO — HHN Live Show
+       ══════════════════════════════════════════════════════ -->
+  <section class="photo-section photo-full reveal">
+    <img src="Media/5.jpg" alt="Halloween Horror Nights Live Show" />
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT BLOCK 5
+       ══════════════════════════════════════════════════════ -->
+  <div class="ornament reveal">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">✦</div>
+    <div class="ornament-line right"></div>
+  </div>
+
+  <section class="content-section reveal">
+    <div class="content-inner">
+      <div class="section-label">HHN35</div>
+      <div class="inclusion-heading">Halloween Horror Nights 35</div>
+      <p class="host-bio">Halloween Horror Nights 35 runs on select nights from August 28 through November 1, 2026 at Universal Studios Florida, and this milestone 35th anniversary is shaping up to be the most epic edition yet. Universal is transforming the entire park into the "Infernal Carnival of Nightmares," a fear-fueled festival headlined by two legendary HHN icons — Jack the Clown and Dr. Oddfellow — joining forces for the very first time. Expect haunted houses, spine-chilling scare zones, live entertainment, themed food and drinks, and the kind of immersive terror that has made Halloween Horror Nights the world's premier Halloween event for over three decades.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ⑥ PHOTO — Scare Actor
+       ══════════════════════════════════════════════════════ -->
+  <section class="photo-section photo-full reveal">
+    <img src="Media/6.jpg?v=2" alt="Halloween Horror Nights Scare Actor" />
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       TEXT BLOCK 6
+       ══════════════════════════════════════════════════════ -->
+  <div class="ornament reveal">
+    <div class="ornament-line"></div>
+    <div class="ornament-icon">✦</div>
+    <div class="ornament-line right"></div>
+  </div>
+
+  <section class="content-section reveal">
+    <div class="content-inner">
+      <div class="section-label">HHN35</div>
+      <div class="placeholder-heading">[ Section Heading — Coming Soon ]</div>
+      <div class="placeholder-body">
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+        <div class="ph-line"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       ⑦ PHOTO — Warning Banner
+       ══════════════════════════════════════════════════════ -->
+  <section class="photo-section reveal" style="background:#1a0000;">
+    <img src="Media/7.png" alt="Warning: Event may be too intense for young children" class="banner-photo" />
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════ -->
+  <footer class="footer-strip">
+    <p>
+      <span class="brand">NoVA Luxury Travels</span>
+      &nbsp;·&nbsp; kevkev67@gmail.com
+      &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; &copy; 2025
+    </p>
+    <p style="margin-top:10px;">Universal's Halloween Horror Nights is a registered trademark of Universal Studios. This is an independent travel agency offering curated group experiences.</p>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════
+       SCROLL REVEAL SCRIPT
+       ══════════════════════════════════════════════════════ -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
